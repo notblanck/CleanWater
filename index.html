@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Neer Nambikkai, trust in water</title>
+  <meta name="description" content="A prototype that tells coastal Tamil Nadu families whether their tap water is safe today, warns them before it turns, lets them book a can by UPI and tracks complaints to resolution.">
+  <meta name="theme-color" content="#061624">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3s10 10.4 10 17a10 10 0 0 1-20 0C6 13.4 16 3 16 3z' fill='%2346D6CB'/%3E%3Cpath d='M9 20c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0' stroke='%23061624' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand" aria-label="Neer Nambikkai">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3s10 10.4 10 17a10 10 0 0 1-20 0C6 13.4 16 3 16 3z" fill="var(--lagoon)"/>
+        <path d="M9 20c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0" stroke="var(--abyss)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="brand__text">
+        <span class="brand__name">Neer Nambikkai</span>
+        <span class="brand__sub"><span lang="ta">நீர் நம்பிக்கை</span><span data-i18n="brand.sub">, trust in water</span></span>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="tab-app" aria-controls="view-app" data-view="app" aria-selected="true" data-i18n="tab.app">Village app</button>
+      <button class="tab" role="tab" id="tab-officer" aria-controls="view-officer" data-view="officer" aria-selected="false" tabindex="-1" data-i18n="tab.officer">Officer view</button>
+      <button class="tab" role="tab" id="tab-hood" aria-controls="view-hood" data-view="hood" aria-selected="false" tabindex="-1" data-i18n="tab.hood">Under the hood</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="seg" role="group" aria-label="Language">
+        <button class="seg__btn" data-lang="en" aria-pressed="true">EN</button>
+        <button class="seg__btn" data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+      </div>
+      <button class="btn btn--ghost btn--sm" id="btn-reset" title="Reset demo">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span class="hide-sm" data-i18n="btn.reset">Reset demo</span>
+      </button>
+      <button class="btn btn--accent btn--sm" id="btn-present">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+        <span class="vh-sm" data-i18n="btn.present">Present</span><kbd class="hide-sm">P</kbd>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view view--app" id="view-app" role="tabpanel" aria-labelledby="tab-app">
+      <aside class="story" id="story" aria-label="Story"></aside>
+      <div class="device-wrap" id="device-wrap">
+        <div class="device" id="device">
+          <div class="device__screen" id="phone">
+            <div class="statusbar" aria-hidden="true">
+              <span id="clock">9:41</span>
+              <span class="statusbar__icons">
+                <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+                <span class="statusbar__net">4G</span>
+                <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="14" height="7" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg>
+              </span>
+            </div>
+            <div class="app-head" id="app-head"></div>
+            <div class="screens" id="screens"></div>
+            <nav class="bottomnav" id="bottomnav" aria-label="App sections"></nav>
+            <div class="phone-layer" id="phone-layer"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="feed" id="feed" aria-label="System activity"></aside>
+    </section>
+
+    <section class="view view--officer" id="view-officer" role="tabpanel" aria-labelledby="tab-officer" hidden></section>
+    <section class="view view--hood" id="view-hood" role="tabpanel" aria-labelledby="tab-hood" hidden></section>
+  </main>
+
+  <div class="pm" id="pm" role="region" aria-label="Guided demo" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+  <noscript><p class="noscript">Neer Nambikkai needs JavaScript turned on to run the demo.</p></noscript>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
